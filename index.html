@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#071b26" />
+  <title>NEON TIDES — Vice Harbor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.164.1/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="world"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-icon">V</span><span>VICE<span class="brand-light"> HARBOR</span><small>EST. 1986 · SAN AMARO</small></span></a>
+      <div class="location"><span class="live-dot"></span><span id="district">CENTRO · VICE CITY</span><small id="clock">18:42</small></div>
+      <div class="top-right"><span class="weather">☀ &nbsp; 28°</span><button class="icon-btn" id="map-toggle" aria-label="Mapa">⌖</button><button class="icon-btn" id="help-toggle" aria-label="Ajuda">?</button></div>
+    </header>
+    <section class="hud-left">
+      <div class="status-card"><div class="portrait"><span>J</span><i></i></div><div class="status-info"><strong>JULES RIVERA</strong><small>LIBERDADE, ACIMA DE TUDO</small><div class="health-track"><i id="health-fill"></i></div></div></div>
+      <div class="wanted"><span>PROCURADO</span><div id="stars">☆☆☆☆☆</div></div>
+    </section>
+    <section class="mission-card" id="mission-card"><div class="mission-label"><i></i> NOVA MISSÃO</div><strong id="mission-title">UM FAVOR À BEIRA-MAR</strong><p id="mission-copy">Encontre Rosa perto do píer. Ela tem uma proposta para você.</p><div class="mission-reward"><span>◈</span> $ <b id="cash">2.450</b><span class="objective" id="objective">OBJETIVO: ENCONTRE ROSA</span></div></section>
+    <div class="minimap-frame"><canvas id="minimap" width="180" height="180"></canvas><div class="minimap-label">VICE HARBOR <span>◉ AO VIVO</span></div></div>
+    <div class="prompt" id="prompt"><kbd>E</kbd><span>Conversar com Rosa</span></div>
+    <div class="bottom-hud"><div class="vehicle" id="vehicle-hud"><span class="vehicle-icon">◈</span><div><b>VAPOR GT</b><small><span id="speed">000</span> KM/H</small></div><div class="gear">D</div></div><div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVER <span>·</span><kbd>SHIFT</kbd> CORRER <span>·</span><kbd>E</kbd> INTERAGIR</div><div class="time-label">QUA, 12 JUN <span>FREE ROAM</span></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="overlay" id="dialog-overlay"><section class="dialog"><button class="close" id="close-dialog">×</button><div class="dialog-kicker"><span class="live-dot"></span> CONVERSA PRIVADA · ROSA</div><h2 id="npc-name">Rosa tem algo a dizer.</h2><p id="npc-line">O sol está se pondo. A maré está mudando.</p><div class="chat-log" id="chat-log"></div><form id="chat-form"><input id="chat-input" autocomplete="off" placeholder="O que você quer dizer?" maxlength="180"/><button type="submit">ENVIAR ↗</button></form><small class="dialog-note">Fale naturalmente. Suas escolhas moldam esta conversa.</small></section></div>
+    <div class="overlay" id="map-overlay"><section class="map-panel"><button class="close" id="close-map">×</button><span class="eyebrow">MAPA DA CIDADE</span><h2>Vice Harbor</h2><div class="map-art" id="map-art"></div><div class="map-legend"><span>● Você</span><span>◆ Missão</span><span>▰ Lojas</span></div></section></div>
+    <div class="overlay" id="help-overlay"><section class="help-panel"><button class="close" id="close-help">×</button><span class="eyebrow">GUIA RÁPIDO</span><h2>O seu mundo.<br><em>As suas regras.</em></h2><div class="help-grid"><div><kbd>W A S D</kbd><span>Andar e dirigir</span></div><div><kbd>SHIFT</kbd><span>Correr / acelerar</span></div><div><kbd>E</kbd><span>Entrar, sair, conversar</span></div><div><kbd>ESPAÇO</kbd><span>Pular</span></div><div><kbd>F</kbd><span>Soco (gera procurado)</span></div><div><kbd>RATO</kbd><span>Olhar ao redor</span></div></div><p>Explore as três ilhas, encontre missões, converse com moradores e descubra interiores. Clique no mundo para capturar o mouse; <kbd>ESC</kbd> libera.</p><button class="primary" id="start-playing">ENTENDI, VAMOS LÁ ↗</button></section></div>
+    <div class="start-card" id="start-card"><div class="start-kicker"><i></i> SAN AMARO · 1986</div><h1>THE CITY<br>IS <em>YOURS.</em></h1><p>Uma cidade tropical. Uma vida inteira de possibilidades.</p><button class="primary" id="play-button">ENTRAR NA CIDADE <span>↗</span></button><div class="start-foot">WASD PARA EXPLORAR <span>·</span> E PARA INTERAGIR <span>·</span> SEU PRÓXIMO CAPÍTULO COMEÇA AQUI</div></div>
+    <div class="crosshair">+</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
