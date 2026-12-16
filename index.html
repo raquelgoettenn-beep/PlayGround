@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#07141b" />
+  <title>Maré Alta — Cidade sem limites</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Mundo aberto 3D"></canvas>
+    <div class="top-shade"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><div><b>MARÉ ALTA</b><small>CIDADE SEM LIMITES</small></div></div>
+      <div class="district"><span class="live-dot"></span><span id="district-name">CENTRO · VISTA MAR</span></div>
+      <div class="clock"><span id="clock">09:41</span><small>SEXTA-FEIRA</small></div>
+    </header>
+    <section class="mission-card" id="mission-card">
+      <div class="eyebrow"><span class="mission-icon">✦</span> TRABALHO DISPONÍVEL</div>
+      <h2 id="mission-title">Corrida contra o tempo</h2>
+      <p id="mission-desc">Pegue o carro azul na avenida e chegue ao píer antes que o sol se ponha.</p>
+      <div class="mission-footer"><span id="mission-reward">$ 850</span><button id="mission-btn">ACEITAR <span>↗</span></button></div>
+    </section>
+    <section class="status-panel">
+      <div class="player-line"><div class="avatar">✦</div><div><b>JAVI REYES</b><small id="player-state">A PÉ · LIVRE</small></div><div class="cash" id="cash">$ 2.450</div></div>
+      <div class="meter"><div class="meter-label"><span>VITALIDADE</span><span id="health-value">100%</span></div><div class="track"><i id="health-bar"></i></div></div>
+      <div class="meter"><div class="meter-label"><span>FÔLEGO</span><span id="stamina-value">100%</span></div><div class="track stamina"><i id="stamina-bar"></i></div></div>
+      <div class="wanted" id="wanted"><span>PROCURADO</span><div class="stars" id="stars">☆☆☆☆☆</div></div>
+    </section>
+    <div class="compass"><span>N</span><div class="compass-line"></div><small id="coords">VISTA MAR · 00:00</small></div>
+    <div class="toast" id="toast"></div>
+    <div class="crosshair" id="crosshair"></div>
+    <section class="dialogue hidden" id="dialogue">
+      <button class="close-dialog" id="close-dialog" aria-label="Fechar">×</button>
+      <div class="npc-heading"><div class="npc-avatar" id="npc-avatar">L</div><div><span class="eyebrow">CONVERSA COM</span><h2 id="npc-name">Luz</h2><small id="npc-role">Moradora · Vista Mar</small></div></div>
+      <div class="chat-log" id="chat-log"><p class="npc-bubble">Oi! Bonito dia para dar uma volta, não acha?</p></div>
+      <form id="chat-form"><input id="chat-input" maxlength="180" autocomplete="off" placeholder="Diga alguma coisa..." /><button aria-label="Enviar">↑</button></form>
+      <small class="chat-note">As conversas mudam conforme a situação da cidade.</small>
+    </section>
+    <div class="interaction" id="interaction"></div>
+    <div class="controls-hint"><span>WASD</span> MOVER <i></i><span>SHIFT</span> CORRER <i></i><span>E</span> INTERAGIR <i></i><span>F</span> SOCO</div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="dpad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div>
+      <div class="mobile-actions"><button data-action="jump">↟</button><button data-action="punch">✊</button><button data-action="interact">E</button></div>
+    </div>
+    <div class="map-panel"><div class="map-title">ARQUIPÉLAGO <span>● AO VIVO</span></div><canvas id="minimap" width="180" height="132"></canvas><div class="map-legend"><i class="legend-player"></i> VOCÊ <i class="legend-mission"></i> DESTINO</div></div>
+    <div class="intro" id="intro"><div class="intro-box"><div class="intro-brand"><span>M</span> MARÉ ALTA</div><div class="eyebrow">UM MUNDO ABERTO · COSTA DOURADA</div><h1>A cidade é<br/><em>sua.</em></h1><p>Sol, concreto e mil histórias esperando para acontecer. Encontre seu caminho em Maré Alta.</p><button id="start-btn">ENTRAR NA CIDADE <span>↗</span></button><small>WASD mover · Shift correr · E entrar/interagir · F socar · Q conversar</small></div><div class="intro-side">01 — 03<br/><span>VISTA MAR</span></div></div>
+    <div class="loading" id="loading"><span class="spinner"></span> ABRINDO A CIDADE...</div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
