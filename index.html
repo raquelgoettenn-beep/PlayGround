@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Vice Horizon — 3D City</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud">
+  <div id="brand"><b>VICE</b><span>HORIZON</span></div>
+  <div id="mission"><small>CURRENT JOB</small><strong id="missionTitle">The Beach Run</strong><div id="missionDesc">Reach the neon motel</div></div>
+  <div id="stats"><div class="stat"><small>WANTED</small><span id="stars">☆☆☆☆☆</span></div><div class="cash">$<b id="cash">12,450</b></div></div>
+  <div id="speed"><b id="speedNum">0</b><small>MPH</small></div>
+  <div id="health"><div><span>HEALTH</span><i><b id="healthBar"></b></i></div><div class="armor"><span>ARMOR</span><i><b id="armorBar"></b></i></div></div>
+  <canvas id="map" width="180" height="180"></canvas>
+  <div id="compass"><i id="compassNeedle"></i><span id="compassText">N</span></div>
+  <div id="toast"><b id="toastTitle">VICE HORIZON</b><span id="toastText">Welcome to the coast</span></div>
+</div>
+<div id="start"><div class="sun"></div><div class="title"><small>ROCKBOUND PRESENTS</small><h1>VICE<br><em>HORIZON</em></h1><p>HOMAGE CITY / SINGLE PLAYER</p></div><button id="play">ENTER THE CITY</button><div class="hint">WASD / ARROWS · SHIFT BOOST · E BRAKE</div></div>
+<div id="controls"><button data-key="left">◀</button><button data-key="up">▲</button><button data-key="right">▶</button><button data-key="down">▼</button><button class="brake" data-key="brake">BRAKE</button></div>
+<script src="game.js"></script>
+</body></html>
